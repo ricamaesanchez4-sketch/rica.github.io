@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine ❤️</title>
+ 
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial;
+  overflow:hidden;
+  transition: background 1s ease;
+  background: linear-gradient(135deg,#ffdde1,#ffb3c6);
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(135deg,#ffdde1,#ffb3c6);
+  background-size:50px 50px;
+}
+
+/* FIREWORK HEARTS */
+.hearts{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:1;
+  pointer-events:none;
+}
+
+/* AESTHETIC FLOATING HEARTS */
+.heart{
+  position:absolute;
+  bottom:-50px;
+  font-size:22px;
+  opacity:0.9;
+  animation: floatUp 6s linear forwards;
+  filter: drop-shadow(0 0 10px rgba(255,105,180,.4));
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{
+    transform: translateY(0) scale(0.7) rotate(0deg);
+    opacity:0;
+  }
+  15%{
+    opacity:1;
+  }
+  100%{
+    transform: translateY(-120vh) scale(1.4) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* FIREWORKS */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:0;
+}
+
+/* CARD */
+.card{
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px 30px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+  max-width: 360px;
+  width: 90%;
+  z-index: 2;
+  position: relative;
+  border: 3px solid #ffb6c1;
+  transition: transform 0.3s;
+}
+
+.card:hover{
+  transform: translateY(-5px);
+}
+
+/* CHARACTER VIDEO */
+.character{
+  width:95px;
+  height:95px;
+  margin:auto;
+}
+
+.character video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  box-shadow:0 5px 15px rgba(255,105,180,0.4);
+}
+
+.sign{
+  background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+  padding:10px;
+  border-radius:15px;
+  font-weight:bold;
+  margin-top:15px;
+  box-shadow:0 5px 10px rgba(255,105,180,0.2);
+  font-size:18px;
+}
+
+/* BUTTONS */
+button{
+  padding:12px 28px;
+  margin:10px;
+  border-radius:25px;
+  border:2px dashed #ff8fab;
+  cursor:pointer;
+  background:white;
+  font-weight:bold;
+  font-size:16px;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff8fab;
+  color:white;
+}
+
+/* HI LOVE BUTTON */
+@keyframes floatPulse {
+  0%   { transform: translateY(0) scale(1); }
+  50%  { transform: translateY(-12px) scale(1.1); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+#startBtn{
+  display:none; /* Hide initially */
+  background: #ff4d6d;
+  border: 3px solid #ffb6c1;
+  color:white;
+  font-weight:bold;
+  font-size:24px;
+  padding:20px 40px;
+  border-radius:50px;
+  cursor:pointer;
+  box-shadow: 0 0 20px #ff8fab, 0 0 40px #ff4d6d;
+  animation: floatPulse 1.5s ease-in-out infinite;
+}
+
+#startBtn:hover{
+  background:#ff1a4d;
+  transform:scale(1.15);
+  box-shadow:0 0 30px #ff8fab,0 0 50px #ff1a4d;
+}
+
+/* YES PAGE */
+#yesPage{display:none;}
+
+.omg{
+  font-size:24px;
+  color:#d63384;
+  font-weight:bold;
+}
+
+/* OPTIONS ROW FOR YES PAGE */
+.options{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+}
+
+.box{
+  width:75px;
+  height:75px;
+  background:#ffe5ec;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.box:hover{
+  transform:scale(1.15);
+  background:#ffb3c6;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:5;
+}
+
+.popup-content{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  max-width:300px;
+  max-height:80vh;   
+  overflow:auto;     
+}
+
+.close{
+  margin-top:15px;
+  padding:10px 22px;
+  border:none;
+  background:#ff8fab;
+  color:white;
+  border-radius:15px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* FIXED SIZE PICTURE */
+img{
+  width:250px;        
+  height:300px;       
+  object-fit:cover;   
+  border-radius:12px;
+  margin-top:8px;
+}
+/* PASSWORD FULLSCREEN PAGE */
+#passwordCard{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(180deg,#f497a9,#f8b6c4);
+  z-index:10;
+  border:none;
+  box-shadow:none;
+  padding:0;
+}
+
+/* TITLE */
+#passwordTitle{
+  font-family:'Great Vibes', cursive;
+  font-size:55px;
+  color:white;
+  text-shadow:0 4px 12px rgba(0,0,0,.2);
+  margin-bottom:20px;
+}
+
+/* GLASS CARD */
+.password-box{
+  background:rgba(255,255,255,.35);
+  backdrop-filter:blur(12px);
+  padding:25px 25px;
+  border-radius:25px;
+  width:280px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+/* TEXT */
+.password-box p{
+  font-family:'Poppins', sans-serif;
+  font-size:16px;
+  color:white;
+}
+
+/* INPUT */
+.password-box input{
+  width:70%;
+  padding:14px;
+  border:none;
+  border-radius:25px;
+  outline:none;
+  text-align:center;
+  font-size:15px;
+}
+
+/* BUTTON */
+.password-box button{
+  margin-top:15px;
+  padding:12px 35px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+
+/* FLOATING HEARTS BEHIND PASSWORD CARD */
+#passwordCard::before{
+  content:"💗💖💞";
+  position:absolute;
+  font-size:60px;       /* bigger hearts */
+  animation: floatHearts 6s infinite linear;
+  opacity:0.25;
+  top:0;
+  left:20%;
+}
+#passwordCard::after{
+  content:"💗";
+  position:absolute;
+  font-size:50px;
+  animation: floatHearts 7s infinite linear reverse;
+  opacity:0.2;
+  bottom:0;
+  right:15%;
+}
+
+/* FLOAT HEARTS IN BACKGROUND OF PASSWORD PAGE */
+#passwordCard::before{
+  content:"💗💖";
+  position:absolute;
+  font-size:50px;
+  animation: floatHearts 5s infinite linear;
+  opacity:0.3;
+}
+@keyframes floatHearts{
+  0%{transform:translateY(100px);}
+  100%{transform:translateY(-200px);}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div class="hearts" id="hearts"></div>
+
+
+<!-- VALENTINE BG MUSIC -->
+<video id="bgMusic" loop playsinline style="display:none">
+  <source src="li.mp4" type="video/mp4">
+</video>
+
+<!-- YES MUSIC -->
+<video id="yesMusic" loop playsinline style="display:none">
+  <source src="le.mp4" type="video/mp4">
+</video>
+
+
+<!-- PASSWORD PAGE -->
+<div id="passwordCard">
+
+  <div id="passwordTitle">
+    Enter Password🔐
+  </div>
+
+  <div class="password-box">
+    <p>Only my love can open this🫶</p>
+
+    <input 
+      type="password" 
+      id="passwordInput"
+      placeholder="Enter password"
+    >
+
+    <br>
+
+    <button onclick="checkPassword()"> Open</button>
+  </div>
+
+</div>
+
+<!-- FIRST PAGE -->
+<div class="card" id="mainPage">
+
+  <!-- HI LOVE BUTTON -->
+  <button id="startBtn">Hi Baby😚🫶 </button>
+
+  <!-- VALENTINE CONTENT (hidden muna) -->
+  <div id="valentineContent" style="display:none; text-align:center; margin-top:20px;">
+    <div class="character">
+      <video autoplay loop muted playsinline>
+        <source src="ho.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="sign"> Will you be my Valentine?</div>
+
+    <div class="options">
+      <button onclick="sayYes()">YES</button>
+      <button onclick="moveNo()" id="noBtn">NO</button>
+    </div>
+  </div>
+</div>
+
+<!-- YES PAGE -->
+<div class="card" id="yesPage">
+
+  <div class="character">
+    <video autoplay loop muted playsinline>
+      <source src="he.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="omg">OMG, you said YES!</div>
+
+  <!-- OPTIONS ROW (ring kasama sa kahanay) -->
+  <div class="options" id="yesOptions">
+    <div class="box" onclick="openPopup('photo')">📸</div>
+    <div class="box" onclick="openPopup('letter')">💌</div>
+    <div class="box" onclick="openPopup('gift')">🎁</div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content" id="popupContent"></div>
+</div>
+
+<script>
+const passwordCard = document.getElementById("passwordCard");
+const passwordInput = document.getElementById("passwordInput");
+const startBtn = document.getElementById("startBtn");
+const valentineContent = document.getElementById("valentineContent");
+const mainPage = document.getElementById("mainPage");
+const yesPage = document.getElementById("yesPage");
+const noBtn = document.getElementById("noBtn");
+const hiMusic = document.getElementById("hiMusic");
+const yesMusic = document.getElementById("yesMusic");
+const yesOptions = document.getElementById("yesOptions");
+
+/* PASSWORD CHECK */
+function checkPassword(){
+    if(passwordInput.value.trim() === "04"){ // password is 04
+
+        passwordCard.style.display="none";
+        startBtn.style.display="inline-block"; // show Hi Baby button
+
+        /* PLAY HI BABY MUSIC PAG OPEN */
+        hiMusic.volume = 1;
+        hiMusic.play();
+
+    } else {
+        alert("Wrong password 😢💔");
+        passwordInput.value="";
+    }
+}
+
+/* HI LOVE BUTTON CLICK */
+startBtn.addEventListener("click", () => {
+    valentineContent.style.display = "block";
+    startBtn.style.display = "none";
+    startBtn.style.animation = "none";
+
+    /* STOP HI BABY MUSIC */
+    hiMusic.pause();
+    hiMusic.currentTime = 0;
+
+    /* PLAY VALENTINE MUSIC */
+    bgMusic.volume = 1;
+    bgMusic.play();
+
+    mainPage.style.background = "linear-gradient(135deg,#ffdde1,#ffb3c6)";
+});
+
+/* NO — MOVE LANG, WALANG SOUND */
+function moveNo(){
+  noBtn.style.transform=
+  `translate(${Math.random()*200-100}px,
+             ${Math.random()*200-100}px)`;
+}
+
+/* YES */
+function sayYes(){
+  bgMusic.pause();
+  bgMusic.currentTime = 0;
+  yesMusic.play();
+  mainPage.style.display="none";
+  yesPage.style.display="block";
+  document.body.style.backgroundImage="url('ha.png')";
+  document.body.style.backgroundSize="cover";
+  document.body.style.backgroundPosition="center";
+  document.getElementById("hearts").style.display="none";
+  launchFireworks();
+  addRingButton();
+}
+
+/* ADD RING BUTTON KASAMA SA OPTIONS */
+function addRingButton(){
+    const ringBtn = document.createElement("div");
+    ringBtn.className = "box";
+    ringBtn.textContent = "💍";
+    ringBtn.onclick = () => showForeverValentine();
+    yesOptions.appendChild(ringBtn);
+}
+
+/* FOREVER VALENTINE POPUP */
+let foreverYesCount = 0;
+function showForeverValentine(){
+    popupContent.innerHTML = `
+    <h3>Will you be my forever Valentine? 💖</h3>
+    <div style="margin-top:15px;" id="foreverBtns">
+      <button onclick="foreverYes()">YES</button>
+      <button onclick="foreverNo()">NO</button>
+    </div>`;
+    popup.style.display="flex";
+}
+
+function foreverNo(){
+    const btnsDiv = document.getElementById("foreverBtns");
+    foreverYesCount++;
+    btnsDiv.innerHTML = `<button onclick="foreverYes()">YES</button>`; // NO disappears
+}
+
+function foreverYes(){
+    popupContent.innerHTML = `
+    <img src="q.png">
+    <button class="close" onclick="closePopup()">Close</button>`;
+}
+
+/* HEARTS & POPUP FUNCTIONS */
+const heartsContainer=document.getElementById("hearts");
+const colors = ["#ff4d6d","#ff8fab","#ffc2d1","#ffafcc","#bde0fe","#ff69b4","#ffb347"];
+function createHeartFirework(){
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight/2; 
+    const count = 12 + Math.floor(Math.random() * 8); 
+    for(let i=0; i<count; i++){
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.color = colors[Math.floor(Math.random()*colors.length)];
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+        heart.style.opacity = 1;
+        heartsContainer.appendChild(heart);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random()*3;
+        const dx = Math.cos(angle) * speed;
+        const dy = Math.sin(angle) * speed;
+        let life = 0;
+        const animate = setInterval(()=>{
+            heart.style.left = (heart.offsetLeft + dx) + "px";
+            heart.style.top = (heart.offsetTop + dy) + "px";
+            heart.style.opacity -= 0.02;
+            life++;
+            if(life>50){
+                heart.remove();
+                clearInterval(animate);
+            }
+        },30);
+    }
+}
+setInterval(createHeartFirework, 800);
+  function createFloatingHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+
+  const hearts=["💗","💖","💞","💕","💓"];
+  heart.innerHTML=
+    hearts[Math.floor(Math.random()*hearts.length)];
+
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(18+Math.random()*20)+"px";
+  heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+  heartsContainer.appendChild(heart);
+
+  setTimeout(()=>{heart.remove();},8000);
+}
+
+setInterval(createFloatingHeart,500);
+
+const popup=document.getElementById("popup");
+const popupContent=document.getElementById("popupContent");
+
+function openPopup(type){
+if(type==="photo"){
+popupContent.innerHTML=`
+<h3>📸 Our Photo</h3>
+<img src="love.jpeg">
+<p>I MISS YOU SO MUCH🥺💗</p>
+<button class="close" onclick="closePopup()">Close</button>`;
+}
+if(type==="letter"){
+popupContent.innerHTML=`
+<h3>💌 Love Letter</h3>
+<p>Hii My love, HAPPY VALENTINES DAY😚🫶 </p>  
+      <p>Thank you for saying yes to be My Valentine😙 well wala ka namang choice hindi ka makakapag no hahaha😂</p>
+      <p>ILOVE YOU, UNTIL THE SCIENTISTS FIND THE END OF THE UNIVERSE 😚💗</p>
+<button class="close" onclick="closePopup()">Close</button>`;
+}
+if(type==="gift"){
+popupContent.innerHTML=`
+<h3>🎁 My Gift</h3>
+<img src="lu.png">
+<p>Flowers for you my love🌹</p>
+<button class="close" onclick="closePopup()">Close</button>`;
+}
+popup.style.display="flex";
+}
+
+function closePopup(){
+popup.style.display="none";
+}
+
+/* FIREWORKS CANVAS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+let heartsFireworks=[];
+function createHeartFire(x,y,color){
+for(let t=0;t<Math.PI*2;t+=0.2){
+const hx=16*Math.pow(Math.sin(t),3);
+const hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+heartsFireworks.push({x,y,dx:hx*0.15,dy:hy*0.15,life:100,color});
+}
+}
+function launchFireworks(){
+setInterval(()=>{
+const x=Math.random()*canvas.width;
+const y=Math.random()*canvas.height/2;
+const colors=["#ff4d6d","#ff8fab","#ffc2d1","#ffafcc","#bde0fe"];
+createHeartFire(x,y,colors[Math.floor(Math.random()*colors.length)]);
+},800);
+animateFireworks();
+}
+function animateFireworks(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+heartsFireworks.forEach((p,i)=>{
+ctx.fillStyle=p.color;
+ctx.fillRect(p.x,p.y,3,3);
+p.x+=p.dx;
+p.y+=p.dy;
+p.life--;
+if(p.life<=0) heartsFireworks.splice(i,1);
+});
+requestAnimationFrame(animateFireworks);
+}
+</script>
+</body>
+</html>
